@@ -2,7 +2,7 @@
 <style>
 [hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;background:#eef3f6;color:#142e46;font:16px/1.7 system-ui,sans-serif}main{max-width:680px;margin:4vh auto;padding:16px}header,nav{display:flex;align-items:center;justify-content:space-between;gap:10px}header{background:#112e47;color:white;border-radius:22px;padding:22px 26px}small,b{color:#047466;font-weight:700;letter-spacing:.08em}header small{color:#7ce7ce}h1{font-size:26px;margin:0}svg{width:104px}section{margin-top:16px;border-radius:22px;background:white;padding:clamp(18px,4vw,30px);box-shadow:0 8px 32px #17344b0c}progress{width:100%;height:10px;accent-color:#028776}h2{font-size:21px;line-height:1.55}button,select{font:inherit;color:inherit;border:1px solid #ccdae3;border-radius:12px;background:white;padding:12px;cursor:pointer}button{display:block;text-align:left;width:100%;margin-top:10px;font-weight:600}button:hover{border-color:teal;background:#effbf9}i{font: bold 15px monospace;color:teal;margin-right:14px}button.next{background:#047466;color:white;text-align:center}aside{background:#eaf8f4;border-radius:14px;padding:16px;margin:14px 0}p{margin:8px 0}nav{margin-top:16px;font-size:14px}select{padding:7px}footer{font-size:13px;color:#547084;text-align:center;padding:16px}
 dl{font-size:14px}dt{font-weight:bold;color:#07685f}dd{margin:0 0 6px 1em}button.quick{background:#047466;color:#fff;padding:15px 17px}button.quick small{color:#defff5;letter-spacing:0}.quick strong{float:right}.topics{display:grid;grid-template-columns:1fr 1fr;gap:9px}.topics button{margin:0;padding:12px 8px;font-size:14px}.topics small{display:block;letter-spacing:0}.hit:disabled{background:#d8f6ea;border-color:#047466}.miss:disabled{background:#fff0d2;border-color:#d59329}button:disabled{opacity:1;cursor:auto}button{touch-action:manipulation}.minor{text-align:center;border:0;color:#466178;font-size:14px}.quick:hover{background:#095e55}@media(max-width:520px){main{margin:0 auto;padding:12px}header{padding:14px 17px}header svg{width:76px}h1{font-size:22px}section{margin-top:10px;padding:15px}h2{font-size:19px;margin:10px 0}nav{margin-top:10px}}
-.bLab{background:#ecf8f6;border-color:#70c4b2}.bLab small{letter-spacing:0}#labResult{font-variant-numeric:tabular-nums}.topics button:nth-child(4){font-size:13px}.topics button:last-child{grid-column:1/-1}</style><main><header><div><small>電気電子工学</small><h1>電気電子ドリル</h1></div><svg viewBox="0 0 120 76"><path fill="#7898bf" d="M4 30H116V70H4Z"/><path fill="#62e1c3" d="M4 30H32V49H4ZM88 30H116V49H88Z"/><path stroke="#ffda80" stroke-width="4" d="M32 32H88"/><path fill="#fff" d="M32 14H88V26H32Z"/><path stroke="white" stroke-width="2" d="M18 30V8M102 30V8M60 14V1"/><text x="60" y="62" fill="white" text-anchor="middle" font-size="13">p-Si</text></svg></header>
+.bLab{background:#ecf8f6;border-color:#70c4b2}.bLab small{letter-spacing:0}#labResult{font-variant-numeric:tabular-nums}.topics button:nth-child(4){font-size:13px}.topics button:last-child{grid-column:1/-1}.bjt-diagram{background:#f1f6fa;border:1px solid #dbe6ec;margin:12px 0;border-radius:15px;padding:4px}.bjt-diagram svg{width:100%;max-width:370px;margin:auto;display:block;font:600 14px system-ui,sans-serif}</style><main><header><div><small>電気電子工学</small><h1>電気電子ドリル</h1></div><svg viewBox="0 0 120 76"><path fill="#7898bf" d="M4 30H116V70H4Z"/><path fill="#62e1c3" d="M4 30H32V49H4ZM88 30H116V49H88Z"/><path stroke="#ffda80" stroke-width="4" d="M32 32H88"/><path fill="#fff" d="M32 14H88V26H32Z"/><path stroke="white" stroke-width="2" d="M18 30V8M102 30V8M60 14V1"/><text x="60" y="62" fill="white" text-anchor="middle" font-size="13">p-Si</text></svg></header>
 <nav><button id="home" hidden style="width:auto;margin:0;padding:6px 10px">トップに戻る</button><select id="topic" hidden aria-label="出題範囲"><option>全分野</option><option>MOSFET</option><option>pn接合</option><option>キャリア</option><option>結晶・バンド</option><option>バイポーラ</option><option>CCD・CMOS</option><option>光エレクトロニクス</option></select><span id="score"></span></nav><section id="box" aria-live="polite"></section><footer></footer></main>
 <script>
 const slideKeys=[["E：電界（V/m）|D：電束密度（C/m²）|ε：媒質の誘電率（F/m）|S：電荷を囲む閉曲面|dS：外向きの法線を向き,大きさが微小面積のベクトル（m²）|∮ D·dS：閉曲面全体で外向きの電束を足した量（C）|Q：閉曲面の内側にある自由電荷の符号付き合計（C）.例えば内側に +3 nC と −1 nC があれば +2 nC.面の外の電荷と分極による束縛電荷は含めない.|r：中心からの距離（m）","V(A), V(B)：点A,Bの電位（V）|E：電界（V/m）|dl：経路に沿う微小変位（m）|d, S：極板間隔（m）と極板面積（m²）|Q, C：極板の電荷量（C）と静電容量（F）|ε：極板間の誘電率（F/m）","E：電界（V/m）|D：電束密度（C/m²）|ε：媒質の誘電率（F/m）|1, 2：境界の両側の媒質番号|n, t：境界に垂直な成分と平行な成分|σ自由：境界上の単位面積当たりの自由電荷（C/m²）","B：磁束密度（T）|H：磁界の強さ（A/m）|dl：閉路に沿う微小変位（m）|I貫通：閉路が囲む面を横切る電流の符号付き合計（A）|μ：透磁率（H/m）|r, a：軸からの距離と導体半径（m）","B：磁束密度（T）|Φ：1巻きを貫く磁束（Wb）|dS：面に垂直な微小面積ベクトル（m²）|N：コイルの巻数|dΦ/dt：磁束の時間変化率（Wb/s = V）|ℓ, v：棒の長さ（m）と速さ（m/s）","B：磁束密度（T）|F：粒子に働く力（N）|q：符号を含む電荷（C）.電子は −e,正孔は +e|E：電界（V/m）|v：粒子の速度（m/s）|×：ベクトルの外積|m, r：質量（kg）と軌道半径（m）"],["VGS, VDS：ソースを基準にしたゲート電圧とドレイン電圧（V）|Vth：反転チャネルが形成される目安のしきい値電圧（V）|Vov：しきい値を超えた分のゲート電圧（V）|VGD：ドレイン基準のゲート電圧（V）","VGS, VDS：ソースを基準にしたゲート電圧とドレイン電圧（V）|Vth：反転チャネルが形成される目安のしきい値電圧（V）|Vov：しきい値を超えた分のゲート電圧（V）|VGD：ドレイン基準のゲート電圧（V）","VGS, VDS：ソースを基準にしたゲート電圧とドレイン電圧（V）|Vth：反転チャネルが形成される目安のしきい値電圧（V）|Vov：しきい値を超えた分のゲート電圧（V）|VGD：ドレイン基準のゲート電圧（V）|ID：ドレイン電流（A）|β：電流係数 μₙCox W/L（A/V²）|μₙ：電子移動度（m²/(V·s)）|Cox：単位面積当たりの酸化膜容量（F/m²）|W, L：チャネルの幅と長さ（m）|Ron：オン抵抗（Ω）","VGS, VDS：ソースを基準にしたゲート電圧とドレイン電圧（V）|Vth：反転チャネルが形成される目安のしきい値電圧（V）|Vov：しきい値を超えた分のゲート電圧（V）|VGD：ドレイン基準のゲート電圧（V）|ID：ドレイン電流（A）|β：電流係数 μₙCox W/L（A/V²）|μₙ：電子移動度（m²/(V·s)）|Cox：単位面積当たりの酸化膜容量（F/m²）|W, L：チャネルの幅と長さ（m）|gm：入力電圧の微小変化に対する出力電流の変化率（S = A/V）|RD：ドレイン負荷抵抗（Ω）"],["VE, VB, VC：同じ基準点から測ったエミッタ,ベース,コレクタの電位（V）|VBE, VEB：それぞれ VB − VE, VE − VB（V）","VE, VB, VC：同じ基準点から測ったエミッタ,ベース,コレクタの電位（V）|VBE, VEB：それぞれ VB − VE, VE − VB（V）","VE, VB, VC：同じ基準点から測ったエミッタ,ベース,コレクタの電位（V）|VBE, VEB：それぞれ VB − VE, VE − VB（V）|IC：コレクタ電流（A）|IS：輸送飽和電流（A）|VT：熱電圧 kT/e（V）|k：ボルツマン定数（J/K）|T：絶対温度（K）|e：電気素量（C,正の値）","VE, VB, VC：同じ基準点から測ったエミッタ,ベース,コレクタの電位（V）|VBE, VEB：それぞれ VB − VE, VE − VB（V）|IE, IC, IB：エミッタ,コレクタ,ベースの各電流（A）|β：直流電流増幅率（無次元）|IS：輸送飽和電流（A）|VT：熱電圧 kT/e（V）|k：ボルツマン定数（J/K）|T：絶対温度（K）|e：電気素量（C,正の値）|gm：入力電圧の微小変化に対する出力電流の変化率（S = A/V）|RC：コレクタ負荷抵抗（Ω）"],["E：光子1個のエネルギー（J）|h：プランク定数（J·s）|c：真空中の光速（m/s）|f：周波数（Hz）|λ₀：真空波長（m）|n：媒質の屈折率（無次元）","n₁, n₂：入射側と透過側の屈折率（無次元）|θ₁, θ₂：法線から測る入射角と屈折角（°）|θc：屈折角が90°になる入射角（°）|α：光線とファイバ軸の角度（°）","I₁, I₂, I：各光の強度と合成後の強度（W/m²）|I₀：2つの光が等強度のときの各強度（W/m²）|Δφ：位相差（rad）|Δ：光路差（m）|λ₀：真空波長（m）","R₁, R₂：各鏡の入射光に対する反射光の強度比（無次元）|g, α：光強度の利得係数と内部損失係数（m⁻¹）|L：鏡の間の媒質長（m）|gₜₕ：往復後に光強度を維持できる最小の利得係数（m⁻¹）","Eg：伝導帯の下端と価電子帯の上端のエネルギー差（J または eV）|E：光子1個のエネルギー（J）|h：プランク定数（J·s）|c：真空中の光速（m/s）|f：周波数（Hz）|λ₀：真空波長（m）|n：媒質の屈折率（無次元）"]]
@@ -83,7 +83,7 @@ function examMenu(symbolicOnly=false){
 function examProblem(index,symbolicOnly){
   const [area,title,question,parts]=examProblems[index]
   box.innerHTML="<b>"+area+"</b><h2>"+title+"</h2><p>"+question+"</p>"+glossary(examKeys[index])+
-    (index===2?diagram(2):index===3?diagram(1):visual([5,7,null,null,11,12,13,14,null,9][index]))+
+    (title.includes("NPNエミッタ接地")?transistorFigure("exam"):index===2?diagram(2):index===3?diagram(1):visual([5,7,null,null,11,12,13,14,null,9][index]))+
     "<ol>"+parts.map(([prompt,solution])=>"<li style='margin-bottom:12px'>"+prompt+
     "<details><summary style='cursor:pointer;color:#047466'>途中式と解答を見る</summary><aside>"+solution+"</aside></details></li>").join("")+"</ol>"+
     (index===2?lectureFigure(2,"逆バイアス"):index===3?lectureFigure(1,"動作領域"):"")
@@ -464,7 +464,7 @@ score.textContent='両方正解　'+(n-miss.length)+' / '+n+' 問'
 if(n===deck.length){box.innerHTML='<b>RESULT</b><h2>'+ (n-miss.length)+' / '+n+' 問で理由まで正解</h2>';if(miss.length)btn('間違えた '+miss.length+' 問を解き直す',()=>start(miss),'next');btn('もう一度挑戦',reset);return}
 let q=deck[n]
 box.innerHTML='<b>'+topics[q[0]]+'　'+(n+1)+' / '+deck.length+'　·　'+['予測','理由','解説'][s]+'</b><progress max="'+deck.length+'" value="'+(n+s/2)+'"></progress><h2>'+q[1]+'</h2>'
-box.innerHTML+=glossary(quizKeys[data.indexOf(q)])+diagram(q[0],s===2?q[2]:'')
+box.innerHTML+=glossary(quizKeys[data.indexOf(q)])+(q[0]===5&&q[1].includes("動作モード")?transistorFigure("npn"):diagram(q[0],s===2?q[2]:''))
 if(s===1)box.innerHTML+='<p>選んだ予測　'+q[2+pick]+'</p><strong>この現象を説明するのはどれ？</strong>'
 if(s===1)btn("← 予測を選び直す",()=>draw(0));
 if(s<2)shuffle([0,1,2]).forEach((v,i)=>btn('<i>'+'ABC'[i]+'</i>'+q[2+3*s+v],()=>{if(!s){pick=v;draw(1)}else{draw(2);let ok=!pick&&!v;if(!ok)miss.push(q);box.innerHTML+='<strong>予測 '+(pick?'×':'○')+'　理由 '+(v?'×':'○')+'</strong><aside><b>正解　'+q[2]+'</b><p>'+q[5]+'</p>'+q[8]+lectureFigure(q[0],q[1])+'</aside>'+(ok?'':'<p>あなたの回答<br>'+q[2+pick]+'<br>'+q[5+v]+'</p>');n++;score.textContent='両方正解　'+(n-miss.length)+' / '+n+' 問';btn(n===deck.length?'結果を見る':'次の問題 →',()=>draw(),'next')}}))
@@ -597,6 +597,7 @@ function draw(){
   const x=deck[pos]
   score.textContent=(again?'解き直し':mode===-2?'復習':'基礎')+'　'+(pos+1)+' / '+deck.length
   box.innerHTML='<progress max="'+deck.length+'" value="'+pos+'"></progress><small>'+groups[x.g]+'</small><h2>'+x.a[0]+'</h2>'
+  if(x.g===3)box.insertAdjacentHTML('beforeend',transistorFigure(x.id===69?'load':x.id===64?'pnp':[66,67].includes(x.id)?'current':'npn'))
   mix([1,2,3]).forEach((k,i)=>{
     btn('<i>'+'ABC'[i]+'</i>'+x.a[k],()=>answer(k))
     box.lastElementChild.dataset.k=k
@@ -638,6 +639,66 @@ function next(){
 }
 return {entry}
 })()
+
+// BJT diagrams. Terminal voltages share a reference; current arrows are conventional.
+function transistorFigure(id,solved=false){
+ const cases={
+  5:['0.70 V','3 V','0 V'],6:['0.80 V','0.15 V','0 V'],7:['0.8 V','4 V','1 V'],
+  8:['4.3 V','2 V','5 V'],9:['0.7 V',solved?'0.7 V':'3 V → ?','0 V'],
+  10:['15 μA',solved?'1.8 mA':'I_C',solved?'1.815 mA':'I_E = ?','β = 120'],
+  11:['I_B','I_C','I_E',solved?'β = 99':'α = 0.99'],
+  12:['20 μA',solved?'6 V':'V_CE = ?','0 V','β = 100','10 V','2 kΩ'],
+  13:['80 μA',solved?'0.2 V':'V_CE','0 V','β = 100','5 V','1 kΩ'],
+  14:['1.7 V','V_C',solved?'1 V':'V_E','V_BE = 0.7 V'],
+  15:['+18 mV',solved?'I_C × 2':'I_C × ?','基準','V_T = 26 mV'],
+  16:['V_BE','1.3 mA','基準',solved?'50 mS':'g_m = ?'],
+  17:['ΔV_BE','ΔV_C','交流接地',solved?'A_v = −80':'40 mS','V_CC','2 kΩ'],
+  18:['+2 mV',solved?'−160 mV':'ΔV_C = ?','0 V','A_v = −80','V_CC','R_C'],
+  19:['入力','8 V','0 V',solved?'振幅 2 V':'振幅 ?','10 V','R_C'],
+  exam:['V_BE0 + v_be','V_C0 + v_c','0 V','I_C0 + i_c','V_CC','R_C'],
+  load:['入力','V_C','0 V','','V_CC','R_C'],
+  current:['I_B','I_C','I_E'],npn:['V_B','V_C','V_E'],pnp:['V_B','V_C','V_E']
+ }
+ const [b,c,e,note,supply,rc]=cases[id]||cases.npn
+ const pnp=id===8||id==='pnp',re=id===14,amps=[10,11,'current'].includes(id)
+ const ink='#173852',teal='#006c62',blue='#225ba0',orange='#985314'
+ const fmt=s=>s.replace(/_([A-Za-z0-9]+)/g,'<tspan dy="3" font-size="10">$1</tspan><tspan dy="-3"> </tspan>')
+ const label=(x,y,s,col=ink,anchor='middle')=>'<text x="'+x+'" y="'+y+'" fill="'+col+'" text-anchor="'+anchor+'">'+fmt(s)+'</text>'
+ const line=(d,col=ink,w=2)=>'<path d="'+d+'" stroke="'+col+'" stroke-width="'+w+'" fill="none" stroke-linejoin="round"/>'
+ const tri=(d,col)=>'<path d="'+d+'" fill="'+col+'"/>'
+ const dot=(x,y,col)=>'<circle cx="'+x+'" cy="'+y+'" r="3.5" fill="'+col+'"/>'
+ const ground=y=>line('M145 '+y+'h30m-24 5h18m-13 5h8')
+ let fig=label(12,19,pnp?'PNP':'NPN',ink,'start')
+ if(note)fig+=label(12,40,note,ink,'start')
+ fig+=line('M18 112H125M125 102L160 79V65M125 122L160 145V158')+line('M125 87V137',ink,4)
+ fig+=tri(pnp?'M130 125l14 2-6 9Z':'M158 144l-15-3 6-9Z',ink)
+ fig+=label(109,103,'B',teal)+dot(18,112,teal)+label(56,94,b,teal)
+ if(supply){
+  fig+=line('M144 24h32M160 24v9h-6v24h12V33h-6M160 57v9M160 66H296')
+  fig+=label(160,17,supply)+label(178,48,rc,ink,'start')+dot(296,66,blue)
+ }else fig+=line('M160 65V37')
+ fig+=label(174,83,pnp?'E':'C',blue)+dot(160,66,blue)+label(245,supply?88:60,pnp?e:c,blue)
+ fig+=dot(160,158,orange)+label(174,149,pnp?'C':'E',orange)+label(245,163,pnp?c:e,orange)
+ if(re)fig+=line('M160 158v11h-6v24h12v-24h-6M160 193v9')+ground(202)+label(179,187,'500 Ω',ink,'start')
+ else if(!pnp&&(e==='0 V'||e==='交流接地'))fig+=line('M160 158v13')+ground(171)
+ else fig+=line('M160 158v18')
+ if(amps||id===12||id===13)fig+=tri('M87 112l-11-5v10Z',teal)+(b==='I_B'?'':label(54,134,'I_B',teal))
+ if(amps||id===16||id===15||id===12||id===13||id==='exam'){
+  fig+=line('M136 53v25',blue)+tri('M136 81l-5-10h10Z',blue)
+  if(!amps)fig+=label(125,69,id===13?(solved?'4.8 mA':'I_C = ?'):'I_C',blue,'end')
+ }
+ if(amps||re)fig+=line('M135 145v24',orange)+tri('M135 174l-5-10h10Z',orange)+(re?label(125,167,solved?'2 mA':'I_E = ?',orange,'end'):'')
+ if(id===15||id===18)fig+=label(54,134,'ΔV_BE',teal)
+ if(id===17)fig+=label(49,60,'g_m',ink)
+
+ const volts=solved&&id>=5&&id<=9
+ if(volts){
+   const [be,bc]=[['+0.70','−2.30'],['+0.80','+0.65'],['−0.20','−3.20'],['+0.70','−2.30'],['+0.70','0']][id-5]
+   fig+=line('M12 194H304','#ccdce5',1)+label(78,215,(pnp?'V_EB':'V_BE')+' = '+be+' V',teal)+label(235,215,(pnp?'V_CB':'V_BC')+' = '+bc+' V',blue)
+ }
+ const h=volts?228:re?222:192
+ return '<figure class="bjt-diagram"><svg viewBox="0 0 316 '+h+'" role="img" aria-label="'+(pnp?'PNP':'NPN')+'の回路図.ベース '+b+',コレクタ '+c+',エミッタ '+e+(rc?',電源 '+supply+',負荷 '+rc:'')+(re?',エミッタ抵抗 500 Ω':'')+'">'+fig+'</svg></figure>'
+}
 
 const bjt=(()=>{
 const names=['電子はなぜ逆バイアスの接合を通れる？','端子電圧から動作領域を読む','電流増幅と直流動作点','小信号増幅と波形のひずみ']
@@ -685,8 +746,11 @@ btn('BJTのメニューへ',menu);return
 }
 const id=list[n],q=questions[id]
 screen('BJT　'+(n+1)+' / '+list.length,'<progress max="'+list.length+'" value="'+n+'"></progress><small>'+names[Math.floor(id/5)]+'</small><h2>'+q[0]+'</h2>')
+if(id>=5)box.insertAdjacentHTML('beforeend',transistorFigure(id))
+else box.insertAdjacentHTML('beforeend',diagram(5))
 const buttons=[]
 function answer(k){
+if(id>=5)box.querySelector('.bjt-diagram').outerHTML=transistorFigure(id,true)
 buttons.forEach(([b,j])=>{b.disabled=true;if(j===1)b.className='hit';else if(k===j)b.className='miss'})
 history[id]=k===1;if(k!==1)miss.push(id)
 try{localStorage.setItem(key,JSON.stringify(history))}catch{score.textContent='一時保存のみ'}
