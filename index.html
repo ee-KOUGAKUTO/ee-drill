@@ -2,7 +2,7 @@
 <style>
 [hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;background:#eef3f6;color:#142e46;font:16px/1.7 system-ui,sans-serif}main{max-width:680px;margin:4vh auto;padding:16px}header,nav{display:flex;align-items:center;justify-content:space-between;gap:10px}header{background:#112e47;color:white;border-radius:22px;padding:22px 26px}small,b{color:#047466;font-weight:700;letter-spacing:.08em}header small{color:#7ce7ce}h1{font-size:26px;margin:0}svg{width:104px}section{margin-top:16px;border-radius:22px;background:white;padding:clamp(18px,4vw,30px);box-shadow:0 8px 32px #17344b0c}progress{width:100%;height:10px;accent-color:#028776}h2{font-size:21px;line-height:1.55}button,select{font:inherit;color:inherit;border:1px solid #ccdae3;border-radius:12px;background:white;padding:12px;cursor:pointer}button{display:block;text-align:left;width:100%;margin-top:10px;font-weight:600}button:hover{border-color:teal;background:#effbf9}i{font: bold 15px monospace;color:teal;margin-right:14px}button.next{background:#047466;color:white;text-align:center}aside{background:#eaf8f4;border-radius:14px;padding:16px;margin:14px 0}p{margin:8px 0}nav{margin-top:16px;font-size:14px}select{padding:7px}footer{font-size:13px;color:#547084;text-align:center;padding:16px}
 dl{font-size:14px}dt{font-weight:bold;color:#07685f}dd{margin:0 0 6px 1em}button.quick{background:#047466;color:#fff;padding:15px 17px}button.quick small{color:#defff5;letter-spacing:0}.quick strong{float:right}.topics{display:grid;grid-template-columns:1fr 1fr;gap:9px}.topics button{margin:0;padding:12px 8px;font-size:14px}.topics small{display:block;letter-spacing:0}.hit:disabled{background:#d8f6ea;border-color:#047466}.miss:disabled{background:#fff0d2;border-color:#d59329}button:disabled{opacity:1;cursor:auto}button{touch-action:manipulation}.minor{text-align:center;border:0;color:#466178;font-size:14px}.quick:hover{background:#095e55}@media(max-width:520px){main{margin:0 auto;padding:12px}header{padding:14px 17px}header svg{width:76px}h1{font-size:22px}section{margin-top:10px;padding:15px}h2{font-size:19px;margin:10px 0}nav{margin-top:10px}}
-</style><main><header><div><small>電気電子工学</small><h1>電気電子ドリル</h1></div><svg viewBox="0 0 120 76"><path fill="#7898bf" d="M4 30H116V70H4Z"/><path fill="#62e1c3" d="M4 30H32V49H4ZM88 30H116V49H88Z"/><path stroke="#ffda80" stroke-width="4" d="M32 32H88"/><path fill="#fff" d="M32 14H88V26H32Z"/><path stroke="white" stroke-width="2" d="M18 30V8M102 30V8M60 14V1"/><text x="60" y="62" fill="white" text-anchor="middle" font-size="13">p-Si</text></svg></header>
+.bLab{background:#ecf8f6;border-color:#70c4b2}.bLab small{letter-spacing:0}#labResult{font-variant-numeric:tabular-nums}.topics button:nth-child(4){font-size:13px}.topics button:last-child{grid-column:1/-1}</style><main><header><div><small>電気電子工学</small><h1>電気電子ドリル</h1></div><svg viewBox="0 0 120 76"><path fill="#7898bf" d="M4 30H116V70H4Z"/><path fill="#62e1c3" d="M4 30H32V49H4ZM88 30H116V49H88Z"/><path stroke="#ffda80" stroke-width="4" d="M32 32H88"/><path fill="#fff" d="M32 14H88V26H32Z"/><path stroke="white" stroke-width="2" d="M18 30V8M102 30V8M60 14V1"/><text x="60" y="62" fill="white" text-anchor="middle" font-size="13">p-Si</text></svg></header>
 <nav><button id="home" hidden style="width:auto;margin:0;padding:6px 10px">トップに戻る</button><select id="topic" hidden aria-label="出題範囲"><option>全分野</option><option>MOSFET</option><option>pn接合</option><option>キャリア</option><option>結晶・バンド</option><option>バイポーラ</option><option>CCD・CMOS</option><option>光エレクトロニクス</option></select><span id="score"></span></nav><section id="box" aria-live="polite"></section><footer></footer></main>
 <script>
 const slideKeys=[["E：電界（V/m）|D：電束密度（C/m²）|ε：媒質の誘電率（F/m）|S：電荷を囲む閉曲面|dS：外向きの法線を向き,大きさが微小面積のベクトル（m²）|∮ D·dS：閉曲面全体で外向きの電束を足した量（C）|Q：閉曲面の内側にある自由電荷の符号付き合計（C）.例えば内側に +3 nC と −1 nC があれば +2 nC.面の外の電荷と分極による束縛電荷は含めない.|r：中心からの距離（m）","V(A), V(B)：点A,Bの電位（V）|E：電界（V/m）|dl：経路に沿う微小変位（m）|d, S：極板間隔（m）と極板面積（m²）|Q, C：極板の電荷量（C）と静電容量（F）|ε：極板間の誘電率（F/m）","E：電界（V/m）|D：電束密度（C/m²）|ε：媒質の誘電率（F/m）|1, 2：境界の両側の媒質番号|n, t：境界に垂直な成分と平行な成分|σ自由：境界上の単位面積当たりの自由電荷（C/m²）","B：磁束密度（T）|H：磁界の強さ（A/m）|dl：閉路に沿う微小変位（m）|I貫通：閉路が囲む面を横切る電流の符号付き合計（A）|μ：透磁率（H/m）|r, a：軸からの距離と導体半径（m）","B：磁束密度（T）|Φ：1巻きを貫く磁束（Wb）|dS：面に垂直な微小面積ベクトル（m²）|N：コイルの巻数|dΦ/dt：磁束の時間変化率（Wb/s = V）|ℓ, v：棒の長さ（m）と速さ（m/s）","B：磁束密度（T）|F：粒子に働く力（N）|q：符号を含む電荷（C）.電子は −e,正孔は +e|E：電界（V/m）|v：粒子の速度（m/s）|×：ベクトルの外積|m, r：質量（kg）と軌道半径（m）"],["VGS, VDS：ソースを基準にしたゲート電圧とドレイン電圧（V）|Vth：反転チャネルが形成される目安のしきい値電圧（V）|Vov：しきい値を超えた分のゲート電圧（V）|VGD：ドレイン基準のゲート電圧（V）","VGS, VDS：ソースを基準にしたゲート電圧とドレイン電圧（V）|Vth：反転チャネルが形成される目安のしきい値電圧（V）|Vov：しきい値を超えた分のゲート電圧（V）|VGD：ドレイン基準のゲート電圧（V）","VGS, VDS：ソースを基準にしたゲート電圧とドレイン電圧（V）|Vth：反転チャネルが形成される目安のしきい値電圧（V）|Vov：しきい値を超えた分のゲート電圧（V）|VGD：ドレイン基準のゲート電圧（V）|ID：ドレイン電流（A）|β：電流係数 μₙCox W/L（A/V²）|μₙ：電子移動度（m²/(V·s)）|Cox：単位面積当たりの酸化膜容量（F/m²）|W, L：チャネルの幅と長さ（m）|Ron：オン抵抗（Ω）","VGS, VDS：ソースを基準にしたゲート電圧とドレイン電圧（V）|Vth：反転チャネルが形成される目安のしきい値電圧（V）|Vov：しきい値を超えた分のゲート電圧（V）|VGD：ドレイン基準のゲート電圧（V）|ID：ドレイン電流（A）|β：電流係数 μₙCox W/L（A/V²）|μₙ：電子移動度（m²/(V·s)）|Cox：単位面積当たりの酸化膜容量（F/m²）|W, L：チャネルの幅と長さ（m）|gm：入力電圧の微小変化に対する出力電流の変化率（S = A/V）|RD：ドレイン負荷抵抗（Ω）"],["VE, VB, VC：同じ基準点から測ったエミッタ,ベース,コレクタの電位（V）|VBE, VEB：それぞれ VB − VE, VE − VB（V）","VE, VB, VC：同じ基準点から測ったエミッタ,ベース,コレクタの電位（V）|VBE, VEB：それぞれ VB − VE, VE − VB（V）","VE, VB, VC：同じ基準点から測ったエミッタ,ベース,コレクタの電位（V）|VBE, VEB：それぞれ VB − VE, VE − VB（V）|IC：コレクタ電流（A）|IS：輸送飽和電流（A）|VT：熱電圧 kT/e（V）|k：ボルツマン定数（J/K）|T：絶対温度（K）|e：電気素量（C,正の値）","VE, VB, VC：同じ基準点から測ったエミッタ,ベース,コレクタの電位（V）|VBE, VEB：それぞれ VB − VE, VE − VB（V）|IE, IC, IB：エミッタ,コレクタ,ベースの各電流（A）|β：直流電流増幅率（無次元）|IS：輸送飽和電流（A）|VT：熱電圧 kT/e（V）|k：ボルツマン定数（J/K）|T：絶対温度（K）|e：電気素量（C,正の値）|gm：入力電圧の微小変化に対する出力電流の変化率（S = A/V）|RC：コレクタ負荷抵抗（Ω）"],["E：光子1個のエネルギー（J）|h：プランク定数（J·s）|c：真空中の光速（m/s）|f：周波数（Hz）|λ₀：真空波長（m）|n：媒質の屈折率（無次元）","n₁, n₂：入射側と透過側の屈折率（無次元）|θ₁, θ₂：法線から測る入射角と屈折角（°）|θc：屈折角が90°になる入射角（°）|α：光線とファイバ軸の角度（°）","I₁, I₂, I：各光の強度と合成後の強度（W/m²）|I₀：2つの光が等強度のときの各強度（W/m²）|Δφ：位相差（rad）|Δ：光路差（m）|λ₀：真空波長（m）","R₁, R₂：各鏡の入射光に対する反射光の強度比（無次元）|g, α：光強度の利得係数と内部損失係数（m⁻¹）|L：鏡の間の媒質長（m）|gₜₕ：往復後に光強度を維持できる最小の利得係数（m⁻¹）","Eg：伝導帯の下端と価電子帯の上端のエネルギー差（J または eV）|E：光子1個のエネルギー（J）|h：プランク定数（J·s）|c：真空中の光速（m/s）|f：周波数（Hz）|λ₀：真空波長（m）|n：媒質の屈折率（無次元）"]]
@@ -384,6 +384,7 @@ function chooseMode(){
   score.textContent=""
   box.innerHTML="<h2>形式を選ぶ</h2>"
   basics.entry()
+  btn("バイポーラトランジスタ編<br><small>回路を動かす・動作領域・増幅の20問</small>",bjt.menu,"bLab")
   btn("講義編<br><small>電磁気学・MOSFET・NPNとPNP・光の性質</small>",lectureMenu)
   btn("択クイズ編<br><small>現象を予測して理由を選ぶ</small>",()=>{mode="quiz";menu()})
   btn("計算問題編<br><small>数値計算・文字式の導出</small>",calculationMenu)
@@ -470,7 +471,7 @@ if(s<2)shuffle([0,1,2]).forEach((v,i)=>btn('<i>'+'ABC'[i]+'</i>'+q[2+3*s+v],()=>
 }
 
 const basics=(()=>{
-const groups=['半導体の基礎','pn接合','トランジスタ','電磁気学','電気回路','光・波動']
+const groups=['半導体の基礎','pn接合','MOSFET','バイポーラトランジスタ','電磁気学','電気回路','光・波動']
 const bank=`n型半導体の多数キャリアは？|電子|正孔|ドナーイオン|ドナーが電子を供給する.イオン化したドナーは結晶内に固定される.
 p型半導体の多数キャリアは？|正孔|電子|陽子|アクセプタが価電子を受け取ると,電子の抜けた場所が正孔になる.
 電界が右向きのとき電子が受ける力は？|左向き|右向き|ゼロ|F = −eE.電子の電荷は負なので電界と逆向きに力を受ける.
@@ -530,7 +531,17 @@ nMOSを低抵抗のスイッチとして使うときのオン状態は？|線形
 レーザで光を増幅する中心的な現象は？|誘導放出|光吸収|全反射|入射光に刺激された励起粒子が同じ光モードに光子を放出する.
 通常のレーザで反転分布とは？ ただし上下準位の縮退度は同じとする.|上準位の粒子数が多い|下準位の粒子数が多い|上下の粒子数が等しい|誘導放出が吸収を上回るために励起によって上準位の粒子数を増やす.
 LEDで光が生まれる主な過程は？|電子と正孔の放射再結合|正孔の拡散だけ|結晶の熱膨張|電子が正孔と再結合するときにエネルギー差が光子として放出される.
-振幅・周波数・偏波が同じ正弦波2つが位相差180°で重なると合成振幅は？|ゼロ|元の2倍|元と同じ|同じ周波数と偏波を仮定すると,山と谷が重なり互いに打ち消し合う.`.split('\n').map((s,id)=>({id,g:Math.floor(id/10),a:s.split('|')}))
+振幅・周波数・偏波が同じ正弦波2つが位相差180°で重なると合成振幅は？|ゼロ|元の2倍|元と同じ|同じ周波数と偏波を仮定すると,山と谷が重なり互いに打ち消し合う.
+長チャネルnMOSで VGS = 4 V,Vth = 1 V.飽和が始まる VDS は？|3 V|1 V|4 V|飽和開始条件は VDS = VGS − Vth.ドレイン端で反転層が途切れ始める.
+エンハンスメント型pMOSをオンにするには？|ゲートをソースより十分低電位にする|ゲートをソースより高電位にする|ゲートとソースを短絡する|VSG がしきい値の絶対値を超えると正孔のチャネルができる.
+NPNのエミッタ・ベース・コレクタを順に並べたとき,ベースは何型？|p型|n型|真性半導体|NPNの真ん中のPがベース.両側はn型のエミッタとコレクタになる.
+順方向能動領域のNPNで,エミッタからベースへ主に注入されるのは？|電子|正孔|ドナーイオン|n型エミッタの多数キャリアは電子.p型ベースに入ると少数キャリアになる.
+順方向能動領域のPNPで,エミッタからベースへ主に注入されるのは？|正孔|電子|アクセプタイオン|p型エミッタからn型ベースへ正孔が注入される.接合の極性もNPNと反対になる.
+バイポーラトランジスタのベースを薄くする主な目的は？|ベース内の再結合を減らす|再結合を増やす|コレクタ電流をゼロにする|注入されたキャリアが短い距離を拡散するだけでコレクタ側に届くため,途中で失われる割合が小さくなる.
+順方向能動領域のNPNで,端子電流の大きさの関係は？|IE = IC + IB|IB = IE + IC|IC = IE + IB|CとBから流れ込む電流がEから流れ出る.キルヒホッフの電流則が成り立つ.
+直流電流増幅率 β の定義は？|IC / IB|IC / IE|IB / IC|ベース電流に対するコレクタ電流の比が β.IC / IE は α と呼ぶ.
+NPNをスイッチとして十分にオンにし,両接合が順方向になった状態は？|飽和領域|遮断領域|順方向能動領域|飽和するとコレクタ電流は主に電源電圧と負荷で決まる.低抵抗で使うMOSFETの線形領域と用語を区別しよう.
+エミッタ接地のNPNでコレクタと電源の間に抵抗を置く.電源電圧一定でICが増えるとコレクタ電位は？|下がる|上がる|変わらない|VC = VCC − RC × IC.抵抗での電圧降下が増えるため出力電圧は下がる.`.split('\n').map((s,id)=>({id,g:id<28?Math.floor(id/10):id<30||id>=62?3:id>=60?2:1+Math.floor(id/10),a:s.split('|')}))
 
 const key='ee-drill.basics.v1', day=86400000
 let db={},deck,pos,good,miss,mode,locked,again,persistent=true
@@ -538,12 +549,13 @@ try{db=JSON.parse(localStorage.getItem(key))||{}}catch{persistent=false}
 function save(){try{localStorage.setItem(key,JSON.stringify(db))}catch{persistent=false;score.textContent="一時保存のみ"}}
 const count=()=>bank.filter(x=>db[x.id]?.level>=3).length
 function entry(){
-  btn('基礎ドリル<strong>›</strong><br><small>1回5問・3択　定着 '+count()+'/60　復習 '+due().length+'問</small>',menu,'quick')
+  btn('基礎ドリル<strong>›</strong><br><small>1回5問・3択　定着 '+count()+'/70　復習 '+due().length+'問</small>',menu,'quick')
 }
 function menu(){
   home.hidden=false;topic.hidden=true;score.textContent='基礎ドリル'
-  box.innerHTML='<h2>基礎ドリル</h2><b>定着 '+count()+' / 60問</b><progress max="60" value="'+count()+'"></progress>'
+  box.innerHTML='<h2>基礎ドリル</h2><b>定着 '+count()+' / 70問</b><progress max="70" value="'+count()+'"></progress>'
   btn('全分野から5問　→',()=>start(-1),'next')
+  box.insertAdjacentHTML('beforeend','<p style="font-size:13px;color:#526778">毎回5分野から1問ずつ.14セットで全70問をひと巡り.</p>')
   btn('↻ 復習　'+due().length+'問',()=>start(-2))
   box.insertAdjacentHTML('beforeend','<h2>分野を選ぶ</h2><div class="topics"></div>')
   const grid=box.lastElementChild
@@ -556,11 +568,27 @@ function menu(){
 }
 function due(){return bank.filter(x=>db[x.id]?.next<=Date.now())}
 function mix(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function rank(x){let d=db[x.id];return !d?1:d.next<=Date.now()?0:2}
+let cycles={}
+try{cycles=JSON.parse(localStorage.getItem(key+'.cycles70'))||{}}catch{}
+function fresh(pool,m){
+ const prior=cycles[m]||{},ids=pool.map(x=>x.id)
+ let queue=prior.queue
+ if(!Array.isArray(queue)||queue.length<5||queue.length%5||new Set(queue).size!==queue.length||!queue.every(i=>ids.includes(i))){
+   const last=new Set(prior.last||[])
+   const buckets=groups.map((_,g)=>mix(pool.filter(x=>x.g===g).map(x=>x.id)).sort((a,b)=>Number(last.has(a))-Number(last.has(b))))
+   const order=m<0?mix(groups.map((_,g)=>g)):[m]
+   queue=[]
+   while(queue.length<pool.length)for(const g of order)queue.push(buckets[g].shift())
+ }
+ const last=queue.splice(0,5)
+ cycles[m]={queue,last}
+ try{localStorage.setItem(key+'.cycles70',JSON.stringify(cycles))}catch{persistent=false}
+ return last.map(i=>bank[i])
+}
 function start(m,list){
 mode=m;pos=good=0;miss=[];again=!!list
 let pool=m===-2?due():bank.filter(x=>m<0||x.g===m)
-deck=list||mix(pool).sort((a,b)=>rank(a)-rank(b)||(db[a.id]?.next||0)-(db[b.id]?.next||0)).slice(0,5)
+deck=list||(m===-2?mix(pool).sort((a,b)=>db[a.id].next-db[b.id].next).slice(0,5):fresh(pool,m))
 
 if(!deck.length){box.innerHTML='<h2>今の復習は完了！</h2><p>間違えた問題はすぐに,正解した問題は翌日以降にここに出るよ.</p>';btn('基礎ドリルへ',menu);return}
 draw()}
@@ -609,6 +637,90 @@ function next(){
  scrollTo(0,0)
 }
 return {entry}
+})()
+
+const bjt=(()=>{
+const names=['電子はなぜ逆バイアスの接合を通れる？','端子電圧から動作領域を読む','電流増幅と直流動作点','小信号増幅と波形のひずみ']
+const questions=`順方向能動領域のNPNで,ベースに入る電子の主な供給元は？|エミッタ|ベース端子|コレクタ|V_BE を上げるとエミッタから見た障壁が低下する.高濃度のn型エミッタからp型ベースへ電子が注入される.
+一様にドープされた中性ベースで,内部電界を無視すると電子がコレクタ側へ進む主因は？|電子濃度の勾配|逆接合の電界がベース全体に及ぶこと|ベース中の正孔の加速|エミッタ端では電子が注入され,コレクタ端では回収される.電子は濃度の高い側から低い側へ拡散する.
+B–C接合は逆バイアスなのに,ベース側から来た電子がコレクタへ入れる理由は？|空乏層の電界が電子をCへ運ぶ|逆電圧で空乏層が消える|ベース中では電子が多数キャリアになる|内部電界はn型のCからp型のBへ向く.電荷 −e の電子に働く力はその逆でBからCへ向く.逆バイアスでも少数キャリアは回収できる.
+ベース幅を電子の拡散長より十分小さくすると,電流増幅率が大きくなりやすい理由は？|再結合する前にCに届く電子が増える|電子の電荷が増える|B–E接合が逆バイアスになる|再結合で失われる電子の割合が下がる.その分,補給が必要な正孔も減るので I_C に対する I_B が小さくなる.
+ベース内の再結合を無視しても,実際のNPNでベース電流が残り得る理由は？|BからEへ正孔も注入される|電子はすべてB端子へ流れる|CからEへ正孔だけが流れる|順方向のpn接合では電子と正孔が両方向から注入される.エミッタのドーピングを濃くすると正孔注入の割合を抑えられる.
+NPNで E = 0 V,B = 0.70 V,C = 3 V.動作領域は？|順方向能動領域|飽和領域|遮断領域|V_BE = 0.70 − 0 = 0.70 V で順方向.V_BC = 0.70 − 3 = −2.30 V で逆方向.増幅に使える.
+NPNで E = 0 V,B = 0.80 V,C = 0.15 V.何が起きている？|両接合が順方向で飽和|B–Cだけ逆方向で増幅|両接合が逆方向で遮断|V_BE = 0.80 V,V_BC = 0.65 V.どちらもp側の電位が高い.ここでは βI_B から I_C を決められない.
+NPNで E = 1 V,B = 0.8 V,C = 4 V.漏れ電流を無視すると？|遮断|飽和|順方向能動|ベースの対地電圧だけで判断しない.V_BE = −0.2 V,V_BC = −3.2 V でどちらも逆方向.
+PNPで E = 5 V,B = 4.3 V,C = 2 V.動作領域は？|順方向能動領域|遮断領域|飽和領域|PNPではEとCがp型.V_EB = 0.7 V で順方向,V_CB = −2.3 V で逆方向.正孔がEからBを経てCへ向かう.
+NPNで E = 0 V,B = 0.7 V に固定.Cを3 Vから下げるとB–C接合の外部バイアスがゼロになるのは？|0.7 V|0.2 V|0 V|V_BC = V_B − V_C = 0 より V_C = V_B.飽和を深く駆動したときの近似値 V_CE(sat) ≈ 0.2 V と区別する.
+順方向能動領域で β = 120,I_B = 15 μA.I_E の大きさは？|1.815 mA|1.800 mA|1.785 mA|I_C = βI_B = 1800 μA.I_E = I_C + I_B = 1815 μA = 1.815 mA.
+α = I_C/I_E = 0.99 のとき β = I_C/I_B は？|99|100|0.01|I_B = I_E − I_C = (1 − α)I_E.よって β = α/(1 − α) = 0.99/0.01 = 99.
+エミッタ接地で V_CC = 10 V,R_C = 2 kΩ,β = 100,I_B = 20 μA.能動領域で V_CE は？|6 V|4 V|8 V|I_C = 100 × 20 μA = 2 mA.抵抗の電圧降下は 2 kΩ × 2 mA = 4 V.V_CE = 10 − 4 = 6 V.
+Eを接地し V_CC = 5 V,R_C = 1 kΩ,β = 100,I_B = 80 μA.V_CE(sat) = 0.2 V とすると I_C は？|4.8 mA|8 mA|0.2 mA|能動領域を仮定すると I_C = 8 mA,V_CE = 5 − 8 = −3 V となり矛盾.飽和として (5 − 0.2) V / 1 kΩ = 4.8 mA.
+NPNで V_B = 1.7 V,V_BE = 0.7 V.エミッタと接地間に 500 Ω を入れた.I_E は？|2 mA|3.4 mA|1.4 mA|V_E = V_B − V_BE = 1.0 V.抵抗にかかるのはこの 1.0 V だから I_E = 1.0 V / 500 Ω = 2 mA.
+理想的な能動領域で V_T = 26 mV.V_BE を18 mV上げると I_C は約何倍？|2倍|1.018倍|10倍|I_C ≈ I_S exp(V_BE/V_T).前後で比を取ると exp(18/26) ≈ exp(0.692) ≈ 2.温度一定で飽和しないとする.
+I_C = 1.3 mA,V_T = 26 mV.相互コンダクタンス g_m は？|50 mS|20 mS|0.05 mS|指数式を V_BE で微分すると g_m = I_C/V_T.1.3 mA / 26 mV = 0.05 A/V = 50 mS.
+エミッタを交流接地した増幅器で g_m = 40 mS,R_C = 2 kΩ.無負荷で出力抵抗を無限大とすると電圧利得は？|−80|+80|−20|ΔI_C = g_m ΔV_BE.電源電圧は一定なので ΔV_C = −R_C ΔI_C.よって A_v = −0.040 × 2000 = −80.
+電圧利得 −80 のエミッタ接地増幅器で,入力を動作点から +2 mV 変えた.線形近似で出力変化は？|−160 mV|+160 mV|−25 μV|ΔV_C = A_v ΔV_BE = −80 × 2 mV = −160 mV.電流増加で抵抗の電圧降下が増え,コレクタ電位が下がる.
+V_CC = 10 V,静止時 V_C = 8 V.出力下限を0.2 Vと近似すると,上下対称に振れる出力の最大片振幅は？|2 V|7.8 V|4.9 V|上側の余裕は 10 − 8 = 2 V.下側は 8 − 0.2 = 7.8 V.小さい方が限界で上側の遮断から波形がつぶれる.`.split('\n').map(s=>s.split('|'))
+const key='ee-drill.bjt.1'
+let history={},list,n,miss
+try{history=JSON.parse(localStorage.getItem(key))||{}}catch{}
+const weak=()=>questions.map((_,i)=>i).filter(i=>history[i]===false)
+function screen(title,html){
+home.hidden=false;topic.hidden=true;score.textContent=title;box.innerHTML=html;scrollTo(0,0)
+}
+function menu(){
+screen('BJT 演習','<small>バイポーラトランジスタ</small><h2>電子の動きから増幅回路まで</h2><p>直近で正解 '+Object.values(history).filter(Boolean).length+' / 20問</p>')
+btn('回路を動かす　→<br><small>ベース電流と出力電圧の関係</small>',lab,'bLab')
+names.forEach((name,k)=>btn('<small>STEP 0'+(k+1)+'　'+['物理','接合','直流','交流'][k]+'・5問</small><br>'+name,()=>start(Array.from({length:5},(_,i)=>5*k+i))))
+if(weak().length)btn('苦手な問題を復習　'+weak().length+'問',()=>start(shuffle(weak())),'next')
+btn('全範囲からランダムに5問',()=>start(shuffle(questions.map((_,i)=>i)).slice(0,5)))
+}
+function start(ids){list=ids;n=0;miss=[];draw()}
+function draw(){
+if(n===list.length){
+screen('BJT 演習','<h2>'+ (n-miss.length)+' / '+n+'問正解</h2>')
+if(miss.length)btn('間違えた問題を解き直す',()=>start(miss.slice()),'next')
+else if(list[0]%5===0&&list[0]<15&&list.every((x,j)=>x===list[0]+j)&&n===5)btn('次のステップへ',()=>start(list.map(x=>x+5)),'next')
+btn('BJTのメニューへ',menu);return
+}
+const id=list[n],q=questions[id]
+screen('BJT　'+(n+1)+' / '+list.length,'<progress max="'+list.length+'" value="'+n+'"></progress><small>'+names[Math.floor(id/5)]+'</small><h2>'+q[0]+'</h2>')
+const buttons=[]
+function answer(k){
+buttons.forEach(([b,j])=>{b.disabled=true;if(j===1)b.className='hit';else if(k===j)b.className='miss'})
+history[id]=k===1;if(k!==1)miss.push(id)
+try{localStorage.setItem(key,JSON.stringify(history))}catch{score.textContent='一時保存のみ'}
+box.querySelector('progress').value=n+1
+box.insertAdjacentHTML('beforeend','<aside><b>'+(k===1?'正解！':'正解は '+q[1])+'</b><p>'+q[4]+'</p></aside>')
+btn(n+1===list.length?'結果を見る':'次の問題　→',()=>{n++;draw()},'next')
+box.lastElementChild.scrollIntoView({block:'nearest'})
+}
+shuffle([1,2,3]).forEach((j,i)=>{btn('<i>'+'ABC'[i]+'</i>'+q[j],()=>answer(j));buttons.push([box.lastElementChild,j])})
+btn('わからない',()=>answer(0),'minor');buttons.push([box.lastElementChild,0])
+btn('BJTのメニューへ',menu,'minor')
+}
+function lab(){
+screen('NPN・エミッタ接地',`<h2>入力を増やすと出力は？</h2><p>電源 5 V,負荷抵抗 1 kΩ,β = 100 の簡易モデル.ベース電流を動かしてみよう.</p>
+<svg viewBox="0 0 314 186" style="width:100%;max-width:440px;display:block;margin:auto;background:#eff6f8;border-radius:15px" role="img" aria-label="エミッタを接地したNPNでコレクタと電源の間に1キロオームの抵抗を接続した回路">
+<g stroke="#163955" fill="none" stroke-width="2.4"><path d="M144 21h32m-16 0v12h-7v36h14V33h-7m0 36v26l-34 19m0-15v44m0-14 34 19v12m-13 0h26m-22 5h18m-14 5h10M17 121h109M160 84h129"/><path fill="#163955" d="M157 146l-13-2 5-8z"/><path stroke="#008069" d="M75 116l9 5-9 5"/></g><circle cx="160" cy="84" r="4" fill="#008069"/>
+<g fill="#163955" font-size="13" font-weight="600"><text x="144" y="15">+5 V</text><text x="174" y="47">1 kΩ</text><text x="176" y="99">C</text><text x="110" y="111">B</text><text x="174" y="152">E</text><text x="20" y="140">入力 I_B</text><text x="211" y="102">出力 V_C</text></g>
+<g fill="#047466" font-size="15" font-weight="700"><text x="14" y="110" id="ibLab"/><text x="16" y="56" id="icLab"/><text x="210" y="75" id="vcLab"/></g></svg>
+<label for="drive"><b>ベース電流　<output id="valLab"></output></b></label>
+<input type="range" id="drive" style="width:100%;height:38px;accent-color:#047466" min="0" max="80" step="1" value="20">
+<div style="display:flex;gap:5px">${[0,20,30,60].map(v=>'<button style="text-align:center;padding:8px 0;margin:0" data-drive="'+v+'">'+v+' μA</button>').join('')}</div>
+<aside id="labResult" aria-live="polite"></aside><details><summary>なぜ増幅できる？</summary><p>V_BE が上がると障壁が下がり,EからBへ注入される電子が増える.薄いBを拡散した電子はB–C接合の電界でCへ運ばれる.</p><p>能動領域で I_B を20から30 μAにすると I_C は2から3 mAへ増える.電流の変化は100倍.抵抗での電圧降下が1 V増え,出力は3から2 Vへ下がる.出力に必要な電力は直流電源から供給される.</p><p>ここでは遮断・能動・飽和を折れ線で近似した.実際の飽和への移行は滑らかで,B–C接合の順バイアスは V_C が V_B を下回ると始まる.</p></details>`)
+const el=id=>box.querySelector('#'+id),r=el('drive')
+function update(){
+const ib=+r.value,ic=Math.min(4.8,ib/10),vc=5-ic
+el('valLab').textContent=el('ibLab').textContent=ib+' μA'
+el('icLab').textContent='I_C = '+ic.toFixed(1)+' mA'
+el('vcLab').textContent=vc.toFixed(1)+' V'
+el('labResult').innerHTML='<b>'+(ib===0?'遮断':ib>=48?'飽和の近似':'能動領域の近似')+'</b><br>βI_B = 100 × '+ib+' μA = '+(ib/10).toFixed(1)+' mA<br>'+(ib>=48?'上限は (5 − 0.2) V / 1 kΩ = 4.8 mA<br>':'')+'V_C = 5 V − 1 kΩ × '+ic.toFixed(1)+' mA = '+vc.toFixed(1)+' V'
+}
+r.oninput=update;box.querySelectorAll('[data-drive]').forEach(b=>b.onclick=()=>{r.value=b.dataset.drive;update()});update()
+btn('動作点の5問に挑戦',()=>start([10,11,12,13,14]),'next');btn('BJTのメニューへ',menu)
+}
+return {menu}
 })()
 
 topic.onchange=reset;home.onclick=chooseMode;chooseMode()
